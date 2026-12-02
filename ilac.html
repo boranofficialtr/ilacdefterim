@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İlaç Detayı — Psikiyatrik İlaçlar Dijital El Kitabı</title>
+  <meta name="description" content="Psikiyatrik ilaç detay sayfası: TİTCK KÜB/KT, WHO ATC, yan etkiler, etkileşimler, hemşirelik bakımı ve hasta izlemi.">
+  <meta name="theme-color" content="#1b7fa8">
+  <link rel="icon" href="icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="clinical-top-bar">
+    <div class="container">
+      <span>Psikiyatrik İlaçlar Dijital El Kitabı • Ayrıntılı İlaç Monografı</span>
+      <span class="top-bar-pill">Bilgilendirme Amaçlıdır — Tedavi Önerisi Değildir</span>
+    </div>
+  </div>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="breadcrumb-bar">
+        <a href="index.html" class="breadcrumb-link">
+          &larr; Tüm İlaçlara ve Kategorilere Dön
+        </a>
+
+        <div class="header-actions">
+          <button type="button" id="favDetailBtn" class="btn btn-outline btn-fav" aria-pressed="false">
+            <span>Favorilere Ekle</span>
+          </button>
+          <button type="button" id="printDetailBtn" class="btn btn-primary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>Yazdır / PDF Olarak Kaydet</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="detailRoot">
+        <div class="empty-state">
+          <p>İlaç bilgileri yükleniyor...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+      <span>Psikiyatrik İlaçlar Dijital El Kitabı • Klinik Referans Modülü</span>
+      <span>PDF için: "Yazdır / PDF Olarak Kaydet" &rarr; Hedef: PDF olarak kaydet</span>
+    </div>
+  </footer>
+
+  <div class="site-signature">Hazırlayan Ömer BORAN - @boranofficial</div>
+
+  <script src="data/ilaclar-fallback.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

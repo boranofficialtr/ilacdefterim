@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Psikiyatrik İlaçlar Dijital El Kitabı</title>
+  <meta name="description" content="Hemşireler, hekimler ve sağlık çalışanları için Türkiye'de kullanılan psikiyatrik ilaçları kapsayan dijital başvuru kaynağı.">
+  <meta name="theme-color" content="#1b7fa8">
+  <link rel="icon" href="icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="clinical-top-bar">
+    <div class="container">
+      <span>Sağlık Profesyonelleri İçin Dijital Başvuru Rehberi • TİTCK KÜB/KT, WHO ATC, PubMed &amp; DailyMed Esaslı</span>
+      <span class="top-bar-pill" id="topCountPill">7 Kategori • Psikiyatrik İlaç Veri Tabanı</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <line x1="12" y1="7" x2="12" y2="13"></line>
+            <line x1="9" y1="10" x2="15" y2="10"></line>
+          </svg>
+        </div>
+        <div>
+          <h1 class="site-title">Psikiyatrik İlaçlar Dijital El Kitabı</h1>
+          <p class="site-subtitle">
+            Hemşireler, hekimler ve diğer sağlık çalışanları için Türkiye'de kullanılan psikiyatrik ilaçlara yönelik aranabilir, kaynaklı ve kategorize başvuru rehberi.
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="printListBtn" class="btn btn-light">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Yazdır / PDF Kaydet</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="notice-banner" aria-label="Sürüm ve güvenlik bilgilendirmesi">
+        <div class="notice-banner-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </div>
+        <div>
+          <h2>Kapsamlı Psikiyatrik İlaç Veri Tabanı (TİTCK KÜB/KT, WHO ATC, PubMed &amp; DailyMed)</h2>
+          <p>
+            Tüm 7 psikiyatrik ilaç kategorisindeki başlıca ticari müstahzarlar ayrı kayıtlar halinde entegre edilmiş ve etken madde grupları üzerinden ilişkilendirilmiştir. Doğrulanmamış veya piyasa arzı değişen bilgiler açıkça işaretlenmiştir; içerikler tedavi önerisi değildir.
+          </p>
+        </div>
+      </section>
+
+      <section class="control-panel" aria-label="Arama ve kategori filtreleri">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Ticari isim (örn. Depreks), etken madde (örn. fluoksetin), ATC veya ilaç grubu ara..."
+              aria-label="İlaç arama"
+              autocomplete="off"
+              role="combobox"
+              aria-expanded="false"
+              aria-controls="suggestList"
+              aria-autocomplete="list"
+            >
+            <ul id="suggestList" class="suggest-list" role="listbox" aria-label="Arama önerileri" hidden></ul>
+            <button type="button" id="clearSearchBtn" class="search-clear" title="Aramayı temizle" aria-label="Aramayı temizle">&times;</button>
+          </div>
+
+          <button type="button" id="favFilterBtn" class="btn btn-outline" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>Favoriler</span>
+            <span id="favCountBadge" class="cat-count">0</span>
+          </button>
+        </div>
+
+        <div class="filter-heading-row">
+          <span class="filter-label">Psikiyatrik İlaç Kategorileri</span>
+        </div>
+        <div id="categoryPills" class="category-pills" role="group" aria-label="Kategori filtreleri"></div>
+      </section>
+
+      <div id="resultsSummary" class="results-meta"></div>
+
+      <section id="drugGrid" class="drug-grid" aria-live="polite"></section>
+
+      <section id="equivalentsBox" class="section-card" aria-label="Etken madde ilişkilendirmesi"></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+      <span id="footerMeta">Psikiyatrik İlaçlar Dijital El Kitabı</span>
+      <span>Veri Tabanı: <code>data/ilaclar.json</code> (Kolay güncellenebilir JSON yapısı)</span>
+    </div>
+  </footer>
+
+  <div class="site-signature">Hazırlayan Ömer BORAN - @boranofficial</div>
+
+  <script src="data/ilaclar-fallback.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
