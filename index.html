@@ -55,17 +55,17 @@
 
   <main class="main-content">
     <div class="container">
-      <section class="notice-banner" aria-label="Sürüm ve güvenlik bilgilendirmesi">
-        <div class="notice-banner-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <section class="notice-banner" id="noticeBanner" aria-label="Sürüm ve güvenlik bilgilendirmesi">
+        <button type="button" class="notice-banner-icon notice-toggle" id="noticeToggle" aria-expanded="false" aria-controls="noticeBody" aria-label="Veri tabanı bilgisini göster / gizle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
             <line x1="12" y1="16" x2="12" y2="12"></line>
             <line x1="12" y1="8" x2="12.01" y2="8"></line>
           </svg>
-        </div>
-        <div>
+        </button>
+        <div class="notice-text">
           <h2>Kapsamlı Psikiyatrik İlaç Veri Tabanı (TİTCK KÜB/KT, WHO ATC, PubMed &amp; DailyMed)</h2>
-          <p>
+          <p id="noticeBody" hidden>
             Tüm 7 psikiyatrik ilaç kategorisindeki başlıca ticari müstahzarlar ayrı kayıtlar halinde entegre edilmiş ve etken madde grupları üzerinden ilişkilendirilmiştir. Doğrulanmamış veya piyasa arzı değişen bilgiler açıkça işaretlenmiştir; içerikler tedavi önerisi değildir.
           </p>
         </div>
@@ -125,6 +125,42 @@
       <span>Veri Tabanı: <code>data/ilaclar.json</code> (Kolay güncellenebilir JSON yapısı)</span>
     </div>
   </footer>
+
+  <div id="printModal" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="printModalTitle">
+      <div class="modal-head">
+        <h2 id="printModalTitle">Yazdır / PDF Kaydet</h2>
+        <button type="button" id="printModalClose" class="modal-close" aria-label="Kapat">&times;</button>
+      </div>
+      <div class="modal-body">
+        <fieldset class="print-mode">
+          <legend>Ne yazdırılsın?</legend>
+          <label class="print-mode-opt"><input type="radio" name="printMode" value="ozet" checked><span><strong>Özet kartlar</strong><small>Seçilen ilaçların kart özeti (doz, saat, yan etki)</small></span></label>
+          <label class="print-mode-opt"><input type="radio" name="printMode" value="tam"><span><strong>Tam bilgi sayfaları</strong><small>Seçilen ilaçların tüm detay sayfaları</small></span></label>
+        </fieldset>
+
+        <div class="print-pick">
+          <div class="print-pick-head">İlaçları seç</div>
+          <input type="search" id="printFilter" class="print-filter" placeholder="Listede ara..." aria-label="Yazdırılacak ilaçlarda ara" autocomplete="off">
+          <div class="print-quick">
+            <button type="button" class="chip-btn" data-print-quick="favs">Favoriler</button>
+            <button type="button" class="chip-btn" data-print-quick="listed">Ekrandakiler</button>
+            <button type="button" class="chip-btn" data-print-quick="none">Temizle</button>
+          </div>
+          <div id="printList" class="print-list"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span id="printCount" class="print-count">0 ilaç seçildi</span>
+        <div class="modal-foot-actions">
+          <button type="button" id="printCancel" class="btn btn-outline">Vazgeç</button>
+          <button type="button" id="printGo" class="btn btn-primary" disabled>Yazdır</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="printSheet" class="print-sheet" aria-hidden="true"></div>
 
   <div class="site-signature">Hazırlayan Ömer BORAN - @boranofficial</div>
 
