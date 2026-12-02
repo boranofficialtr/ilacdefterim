@@ -46,6 +46,9 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  touch-action: pan-y pinch-zoom;
 }
 
 body {
@@ -55,6 +58,29 @@ body {
   line-height: 1.62;
   color: var(--text-primary);
   background-color: var(--bg-page);
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+
+/* Yatay kaydırma gereken tek yer: geniş tablolar */
+.table-responsive {
+  touch-action: pan-x pan-y pinch-zoom;
+  overscroll-behavior-x: contain;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.main-content,
+.container,
+.drug-card,
+.drug-grid > *,
+.search-input-wrap,
+.control-panel {
+  min-width: 0;
 }
 
 a {
@@ -259,6 +285,43 @@ input {
   color: var(--blue-600);
   flex-shrink: 0;
   margin-top: 2px;
+}
+
+.notice-toggle {
+  width: 40px;
+  height: 40px;
+  margin: -6px 0 -6px -8px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.notice-toggle:hover,
+.notice-banner.is-open .notice-toggle {
+  background: var(--blue-100);
+}
+
+.notice-toggle:focus-visible {
+  outline: 2px solid var(--blue-500);
+}
+
+.notice-text {
+  min-width: 0;
+}
+
+.notice-text h2 {
+  cursor: pointer;
+}
+
+.notice-text p {
+  margin-top: 6px;
+}
+
+.notice-text p[hidden] {
+  display: none;
 }
 
 .notice-banner--warning .notice-banner-icon {
@@ -1083,6 +1146,228 @@ input {
   font-size: 0.85rem;
 }
 
+/* Çoklu tam bilgi yazdırma sayfası */
+.print-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.print-toolbar-info {
+  font-weight: 600;
+  color: var(--navy-800);
+}
+
+.print-mode .detail-toc {
+  display: none;
+}
+
+.print-mode .detail-layout {
+  display: block;
+}
+
+.print-drug {
+  margin-bottom: 34px;
+}
+
+/* Yazdır penceresi */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(8, 26, 51, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--navy-900);
+}
+
+.modal-close {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: var(--blue-50);
+  color: var(--navy-800);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 14px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+}
+
+.print-mode {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.print-mode legend,
+.print-pick-head {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.print-mode-opt,
+.print-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.print-mode-opt:has(input:checked),
+.print-row:has(input:checked) {
+  background: var(--blue-50);
+  border-color: var(--blue-500);
+}
+
+.print-mode-opt input,
+.print-row input {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.print-mode-opt span,
+.print-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.print-mode-opt small,
+.print-row small {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.print-filter {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 16px; /* iOS yakınlaştırmasını önler */
+}
+
+.print-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.chip-btn {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--navy-800);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.print-list {
+  display: grid;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.print-row {
+  padding: 8px 12px;
+}
+
+.print-empty {
+  margin: 8px 0;
+  color: var(--text-muted);
+}
+
+.modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--blue-50);
+}
+
+.print-count {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--navy-800);
+}
+
+.modal-foot-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Yazdırma sayfası (özet kartlar) ekranda görünmez */
+.print-sheet {
+  display: none;
+}
+
 /* Signature */
 .site-signature {
   position: fixed;
@@ -1150,6 +1435,26 @@ input {
 }
 
 @media (max-width: 600px) {
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal {
+    max-width: none;
+    max-height: 92vh;
+    max-height: 92dvh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .modal-foot-actions {
+    width: 100%;
+  }
+
+  .modal-foot-actions .btn {
+    flex: 1;
+  }
+
   .dose-row {
     grid-template-columns: 1fr;
     gap: 2px;
@@ -1187,6 +1492,60 @@ input {
     background: #ffffff;
     color: #000000;
     font-size: 11pt;
+  }
+
+  body.printing-summary > *:not(#printSheet) {
+    display: none !important;
+  }
+
+  body.printing-summary #printSheet {
+    display: block;
+  }
+
+  .print-sheet-title {
+    margin: 0 0 4px;
+    font-size: 16pt;
+    color: #0c2340;
+  }
+
+  .print-sheet-sub {
+    margin: 0 0 12px;
+    font-size: 9.5pt;
+    color: #475569;
+  }
+
+  .print-sheet-grid {
+    display: block;
+  }
+
+  .print-sheet .drug-card {
+    margin-bottom: 10px;
+    padding: 12px;
+    border: 1px solid #94a3b8;
+    transform: none !important;
+    break-inside: avoid;
+  }
+
+  .print-sheet .card-footer,
+  .print-sheet .card-chevron,
+  .print-sheet .icon-fav-btn {
+    display: none !important;
+  }
+
+  .print-sheet .card-toggle {
+    cursor: default;
+  }
+
+  .modal-overlay {
+    display: none !important;
+  }
+
+  .print-drug {
+    break-after: page;
+  }
+
+  .print-drug:last-child {
+    break-after: auto;
   }
 
   .card-body[hidden] {
