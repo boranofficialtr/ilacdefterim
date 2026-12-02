@@ -31,6 +31,17 @@
     equivalentsBox: document.getElementById("equivalentsBox"),
     printListBtn: document.getElementById("printListBtn"),
     footerMeta: document.getElementById("footerMeta"),
+    noticeToggle: document.getElementById("noticeToggle"),
+    noticeBody: document.getElementById("noticeBody"),
+    noticeBanner: document.getElementById("noticeBanner"),
+    printModal: document.getElementById("printModal"),
+    printModalClose: document.getElementById("printModalClose"),
+    printCancel: document.getElementById("printCancel"),
+    printGo: document.getElementById("printGo"),
+    printCount: document.getElementById("printCount"),
+    printList: document.getElementById("printList"),
+    printFilter: document.getElementById("printFilter"),
+    printSheet: document.getElementById("printSheet"),
     suggestList: document.getElementById("suggestList")
   };
 
@@ -104,6 +115,110 @@
     els.favFilterBtn.setAttribute("aria-pressed", String(state.onlyFavorites));
   }
 
+  function cardHtml(drug, opts) {
+    const open = Boolean(opts && opts.open);
+      const fav = isFavorite(drug.id);
+      const otherBrands = (drug.digerTicariIsimler || []).map((b) => b.ad).join(", ");
+      const unitDoses = ((drug.dozSecenekleri && drug.dozSecenekleri.mevcutBirimDozlar) || [])
+        .map((d) => d.etiket)
+        .join(" • ");
+      const hasMarketNote = Boolean(drug.piyasaDurumuNotu);
+      const oz = drug.ozetBilgi;
+      const doseHtml = oz
+        ? `
+          <div class="card-dose">
+            <div class="dose-row">
+              <span class="dose-label">Yetişkin maks. günlük doz</span>
+              <span class="dose-value">${escapeHtml(oz.yetiskinMaksDoz)}</span>
+            </div>
+            <div class="dose-row">
+              <span class="dose-label">Çocuk maks. günlük doz</span>
+              <span class="dose-value">${escapeHtml(oz.cocukMaksDoz)}</span>
+            </div>
+            <div class="dose-row">
+              <span class="dose-label">Gün içinde ne zaman?</span>
+              <span class="dose-value">${escapeHtml(oz.kullanimSaati)}</span>
+            </div>
+            <div class="dose-row dose-row--se">
+              <span class="dose-label">En sık yan etki</span>
+              <span class="dose-value">${(oz.enSikYanEtkiler || []).map((x) => `<span class="se-chip">${escapeHtml(x)}</span>`).join("")}</span>
+            </div>
+            <p class="dose-note">TİTCK KÜB/KT özetidir; tedavi önerisi değildir.</p>
+          </div>
+        `
+        : "";
+
+      return `
+        <article class="drug-card ${open ? "is-open" : ""}" data-card-id="${escapeHtml(drug.id)}">
+          <div class="drug-card-top">
+            <button
+              type="button"
+              class="card-toggle"
+              data-toggle-id="${escapeHtml(drug.id)}"
+              aria-expanded="${open}"
+              aria-controls="body-${escapeHtml(drug.id)}"
+            >
+              <span class="card-toggle-text">
+                <span class="drug-title">${escapeHtml(drug.ticariAd)}</span>
+                <span class="drug-substance">${escapeHtml(drug.etkenMadde.replace(/\s*\(.*?\)/g, ""))}</span>
+              </span>
+              <svg class="card-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-fav-btn ${fav ? "is-favorite" : ""}"
+              data-fav-id="${escapeHtml(drug.id)}"
+              title="${fav ? "Favorilerden çıkar" : "Favorilere ekle"}"
+              aria-label="${fav ? "Favorilerden çıkar" : "Favorilere ekle"}"
+              aria-pressed="${fav}"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="${fav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </button>
+          </div>
+
+          <div class="card-body" id="body-${escapeHtml(drug.id)}" ${open ? "" : "hidden"}>
+          <p class="drug-company">${escapeHtml(drug.ruhsatSahibi)}</p>
+
+          <div class="badge-row">
+            <span class="badge badge-navy">ATC: ${escapeHtml(drug.atcKodu.kod)}</span>
+            <span class="badge badge-blue">${escapeHtml(drug.farmakolojikGrup)}</span>
+            <span class="badge badge-blue">${escapeHtml(drug.altIlacGrubu)}</span>
+            <span class="badge badge-verified">Kaynak: TİTCK KÜB/KT • WHO ATC • PubMed • DailyMed</span>
+            ${hasMarketNote ? '<span class="badge badge-danger">Piyasa / Tedarik Uyarısı</span>' : ""}
+          </div>
+
+          <div class="card-specs">
+            <div class="card-spec-item">
+              <strong>Form &amp; Birim Doz:</strong> ${escapeHtml(drug.farmasotikForm.ozet)} (${escapeHtml(unitDoses)})
+            </div>
+            <div class="card-spec-item">
+              <strong>Kullanım Alanları:</strong> ${escapeHtml((drug.kullanimAlanlari.maddeler || []).map((m) => m.ad).join(" • "))}
+            </div>
+            <div class="card-spec-item">
+              <strong>Reçete:</strong> ${escapeHtml(drug.receteTuru)}
+            </div>
+          </div>
+
+          ${doseHtml}
+
+          <div class="card-equivalents">
+            <strong>Aynı etken maddeli diğer ticari isimler:</strong> ${escapeHtml(otherBrands || "Ayrı marka kaydı yok / tek orijinal ürün")}
+          </div>
+
+          <div class="card-footer">
+            <a class="btn btn-primary" href="ilac.html?id=${encodeURIComponent(drug.id)}">
+              Detay Sayfasını Aç &rarr;
+            </a>
+          </div>
+          </div>
+        </article>
+      `;
+  }
+
   function renderCards() {
     const filtered = getFilteredDrugs();
     const total = state.db.ilaclar.length;
@@ -131,109 +246,7 @@
     }
 
     els.drugGrid.innerHTML = filtered
-      .map((drug) => {
-        const fav = isFavorite(drug.id);
-        const otherBrands = (drug.digerTicariIsimler || []).map((b) => b.ad).join(", ");
-        const unitDoses = ((drug.dozSecenekleri && drug.dozSecenekleri.mevcutBirimDozlar) || [])
-          .map((d) => d.etiket)
-          .join(" • ");
-        const hasMarketNote = Boolean(drug.piyasaDurumuNotu);
-        const open = state.expanded.has(drug.id);
-        const oz = drug.ozetBilgi;
-        const doseHtml = oz
-          ? `
-            <div class="card-dose">
-              <div class="dose-row">
-                <span class="dose-label">Yetişkin maks. günlük doz</span>
-                <span class="dose-value">${escapeHtml(oz.yetiskinMaksDoz)}</span>
-              </div>
-              <div class="dose-row">
-                <span class="dose-label">Çocuk maks. günlük doz</span>
-                <span class="dose-value">${escapeHtml(oz.cocukMaksDoz)}</span>
-              </div>
-              <div class="dose-row">
-                <span class="dose-label">Gün içinde ne zaman?</span>
-                <span class="dose-value">${escapeHtml(oz.kullanimSaati)}</span>
-              </div>
-              <div class="dose-row dose-row--se">
-                <span class="dose-label">En sık yan etki</span>
-                <span class="dose-value">${(oz.enSikYanEtkiler || []).map((x) => `<span class="se-chip">${escapeHtml(x)}</span>`).join("")}</span>
-              </div>
-              <p class="dose-note">TİTCK KÜB/KT özetidir; tedavi önerisi değildir.</p>
-            </div>
-          `
-          : "";
-
-        return `
-          <article class="drug-card ${open ? "is-open" : ""}" data-card-id="${escapeHtml(drug.id)}">
-            <div class="drug-card-top">
-              <button
-                type="button"
-                class="card-toggle"
-                data-toggle-id="${escapeHtml(drug.id)}"
-                aria-expanded="${open}"
-                aria-controls="body-${escapeHtml(drug.id)}"
-              >
-                <span class="card-toggle-text">
-                  <span class="drug-title">${escapeHtml(drug.ticariAd)}</span>
-                  <span class="drug-substance">${escapeHtml(drug.etkenMadde.replace(/\s*\(.*?\)/g, ""))}</span>
-                </span>
-                <svg class="card-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </button>
-              <button
-                type="button"
-                class="icon-fav-btn ${fav ? "is-favorite" : ""}"
-                data-fav-id="${escapeHtml(drug.id)}"
-                title="${fav ? "Favorilerden çıkar" : "Favorilere ekle"}"
-                aria-label="${fav ? "Favorilerden çıkar" : "Favorilere ekle"}"
-                aria-pressed="${fav}"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="${fav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                </svg>
-              </button>
-            </div>
-
-            <div class="card-body" id="body-${escapeHtml(drug.id)}" ${open ? "" : "hidden"}>
-            <p class="drug-company">${escapeHtml(drug.ruhsatSahibi)}</p>
-
-            <div class="badge-row">
-              <span class="badge badge-navy">ATC: ${escapeHtml(drug.atcKodu.kod)}</span>
-              <span class="badge badge-blue">${escapeHtml(drug.farmakolojikGrup)}</span>
-              <span class="badge badge-blue">${escapeHtml(drug.altIlacGrubu)}</span>
-              <span class="badge badge-verified">Kaynak: TİTCK KÜB/KT • WHO ATC • PubMed • DailyMed</span>
-              ${hasMarketNote ? '<span class="badge badge-danger">Piyasa / Tedarik Uyarısı</span>' : ""}
-            </div>
-
-            <div class="card-specs">
-              <div class="card-spec-item">
-                <strong>Form &amp; Birim Doz:</strong> ${escapeHtml(drug.farmasotikForm.ozet)} (${escapeHtml(unitDoses)})
-              </div>
-              <div class="card-spec-item">
-                <strong>Kullanım Alanları:</strong> ${escapeHtml((drug.kullanimAlanlari.maddeler || []).map((m) => m.ad).join(" • "))}
-              </div>
-              <div class="card-spec-item">
-                <strong>Reçete:</strong> ${escapeHtml(drug.receteTuru)}
-              </div>
-            </div>
-
-            ${doseHtml}
-
-            <div class="card-equivalents">
-              <strong>Aynı etken maddeli diğer ticari isimler:</strong> ${escapeHtml(otherBrands || "Ayrı marka kaydı yok / tek orijinal ürün")}
-            </div>
-
-            <div class="card-footer">
-              <a class="btn btn-primary" href="ilac.html?id=${encodeURIComponent(drug.id)}">
-                Detay Sayfasını Aç &rarr;
-              </a>
-            </div>
-            </div>
-          </article>
-        `;
-      })
+      .map((drug) => cardHtml(drug, { open: state.expanded.has(drug.id) }))
       .join("");
   }
 
@@ -286,6 +299,80 @@
         </table>
       </div>
     `;
+  }
+
+  /* ---------- Yazdır / PDF penceresi ---------- */
+  const printState = { selected: new Set(), mode: "ozet", filter: "" };
+
+  function updatePrintCount() {
+    const n = printState.selected.size;
+    els.printCount.textContent = `${n} ilaç seçildi`;
+    els.printGo.disabled = n === 0;
+  }
+
+  function renderPrintList() {
+    const q = normalizeText(printState.filter.trim());
+    const rows = state.db.ilaclar.filter(
+      (d) => !q || normalizeText(d.ticariAd).includes(q) || normalizeText(d.etkenMadde).includes(q)
+    );
+    els.printList.innerHTML = rows.length
+      ? rows
+          .map(
+            (d) => `
+              <label class="print-row">
+                <input type="checkbox" data-print-id="${escapeHtml(d.id)}" ${printState.selected.has(d.id) ? "checked" : ""}>
+                <span class="print-row-text">
+                  <strong>${escapeHtml(d.ticariAd)}</strong>
+                  <small>${escapeHtml(d.etkenMadde.replace(/\s*\(.*?\)/g, ""))}</small>
+                </span>
+              </label>`
+          )
+          .join("")
+      : '<p class="print-empty">Eşleşen ilaç yok.</p>';
+    updatePrintCount();
+  }
+
+  function openPrintModal() {
+    // Başlangıç seçimi: açık kartlar; yoksa favoriler
+    printState.selected = new Set(state.expanded);
+    if (!printState.selected.size) getFavorites().forEach((id) => printState.selected.add(id));
+    printState.filter = "";
+    els.printFilter.value = "";
+    els.printModal.hidden = false;
+    document.body.classList.add("modal-open");
+    renderPrintList();
+    els.printModalClose.focus();
+  }
+
+  function closePrintModal() {
+    els.printModal.hidden = true;
+    document.body.classList.remove("modal-open");
+  }
+
+  function runPrint() {
+    const ids = state.db.ilaclar.map((d) => d.id).filter((id) => printState.selected.has(id));
+    if (!ids.length) return;
+
+    if (printState.mode === "tam") {
+      const url = "ilac.html?print=" + ids.map(encodeURIComponent).join(",");
+      closePrintModal();
+      const w = window.open(url, "_blank");
+      if (!w) window.location.href = url;
+      return;
+    }
+
+    const cards = ids
+      .map((id) => state.db.ilaclar.find((d) => d.id === id))
+      .map((d) => cardHtml(d, { open: true }).replace(/ id="body-[^"]*"/g, ""))
+      .join("");
+    els.printSheet.innerHTML = `
+      <h1 class="print-sheet-title">Psikiyatrik İlaçlar Dijital El Kitabı — Özet Kartlar</h1>
+      <p class="print-sheet-sub">${ids.length} ilaç • TİTCK KÜB/KT özetidir; tedavi önerisi değildir.</p>
+      <div class="print-sheet-grid">${cards}</div>
+    `;
+    closePrintModal();
+    document.body.classList.add("printing-summary");
+    window.print();
   }
 
   /* ---------- Arama önerileri (otomatik tamamlama) ---------- */
@@ -389,8 +476,24 @@
     }
     renderCards();
 
-    const target = it.drugId && els.drugGrid.querySelector(`[data-card-id="${CSS.escape(it.drugId)}"]`);
-    if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    // Telefonda klavye kapansın
+    els.searchInput.blur();
+    if (it.drugId) scrollCardIntoView(it.drugId, 320);
+  }
+
+  // Kart ekrana sığıyorsa ortala; sığmıyorsa kartın başlığından başlat
+  function scrollCardIntoView(id, delay) {
+    const run = () => {
+      const card = els.drugGrid.querySelector(`[data-card-id="${CSS.escape(id)}"]`);
+      if (!card) return;
+      const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      const rect = card.getBoundingClientRect();
+      const top = window.scrollY + rect.top;
+      const y = rect.height <= vh - 16 ? top - (vh - rect.height) / 2 : top - 8;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    };
+    // klavyenin kapanıp ekran yüksekliğinin oturması için kısa bekleme
+    window.requestAnimationFrame(() => window.setTimeout(run, delay || 0));
   }
 
   function toggleCard(id) {
@@ -404,6 +507,7 @@
     if (body) body.hidden = !willOpen;
     const btn = card.querySelector("[data-toggle-id]");
     if (btn) btn.setAttribute("aria-expanded", String(willOpen));
+    if (willOpen) scrollCardIntoView(id, 60);
   }
 
   function bindEvents() {
@@ -483,9 +587,55 @@
       renderCards();
     });
 
-    els.printListBtn.addEventListener("click", () => {
-      window.print();
+    els.printListBtn.addEventListener("click", openPrintModal);
+    els.printModalClose.addEventListener("click", closePrintModal);
+    els.printCancel.addEventListener("click", closePrintModal);
+    els.printModal.addEventListener("click", (e) => {
+      if (e.target === els.printModal) closePrintModal();
     });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !els.printModal.hidden) closePrintModal();
+    });
+    els.printGo.addEventListener("click", runPrint);
+    els.printFilter.addEventListener("input", (e) => {
+      printState.filter = e.target.value;
+      renderPrintList();
+    });
+    els.printList.addEventListener("change", (e) => {
+      const cb = e.target.closest("[data-print-id]");
+      if (!cb) return;
+      const id = cb.getAttribute("data-print-id");
+      if (cb.checked) printState.selected.add(id);
+      else printState.selected.delete(id);
+      updatePrintCount();
+    });
+    els.printModal.querySelectorAll('input[name="printMode"]').forEach((r) => {
+      r.addEventListener("change", () => {
+        printState.mode = r.value;
+      });
+    });
+    els.printModal.querySelector("[data-print-quick]")?.parentElement.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-print-quick]");
+      if (!b) return;
+      const kind = b.getAttribute("data-print-quick");
+      if (kind === "favs") printState.selected = new Set(getFavorites());
+      if (kind === "listed") printState.selected = new Set(getFilteredDrugs().map((d) => d.id));
+      if (kind === "none") printState.selected = new Set();
+      renderPrintList();
+    });
+    window.addEventListener("afterprint", () => {
+      document.body.classList.remove("printing-summary");
+    });
+
+    // Bilgi (i) düğmesi: açıklama metni yalnızca basınca görünür
+    const toggleNotice = () => {
+      const open = els.noticeBody.hidden;
+      els.noticeBody.hidden = !open;
+      els.noticeBanner.classList.toggle("is-open", open);
+      els.noticeToggle.setAttribute("aria-expanded", String(open));
+    };
+    els.noticeToggle.addEventListener("click", toggleNotice);
+    els.noticeBanner.querySelector("h2").addEventListener("click", toggleNotice);
   }
 
   async function init() {

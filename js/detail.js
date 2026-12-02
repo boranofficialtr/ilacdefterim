@@ -54,10 +54,7 @@
     `;
   }
 
-  function renderDrugDetail(db, drug) {
-    document.title = `${drug.ticariAd} (${drug.etkenMadde}) — Psikiyatrik İlaçlar Dijital El Kitabı`;
-    updateFavoriteButton(drug.id);
-
+  function buildDrugDetailHtml(db, drug) {
     const groupInfo = db.etkenMaddeGruplari && db.etkenMaddeGruplari[drug.etkenMaddeId];
     const relatedRecords = (groupInfo && groupInfo.bilinenTurkiyePreperatlari) || [];
 
@@ -83,7 +80,7 @@
       `
       : "";
 
-    root.innerHTML = `
+    return `
       <section class="detail-hero">
         <div class="detail-hero-top">
           <div>
@@ -559,9 +556,40 @@
     `;
   }
 
+  function renderDrugDetail(db, drug) {
+    document.title = `${drug.ticariAd} (${drug.etkenMadde}) — Psikiyatrik İlaçlar Dijital El Kitabı`;
+    updateFavoriteButton(drug.id);
+    root.innerHTML = buildDrugDetailHtml(db, drug);
+  }
+
+  // ?print=id1,id2,... : seçilen ilaçların tam bilgi sayfaları art arda
+  function renderPrintMode(db, ids) {
+    const drugs = ids.map((id) => db.ilaclar.find((d) => d.id === id)).filter(Boolean);
+    document.body.classList.add("print-mode");
+    document.title = `Tam Bilgi Sayfaları (${drugs.length} ilaç) — Psikiyatrik İlaçlar Dijital El Kitabı`;
+
+    const bar = document.querySelector(".breadcrumb-bar");
+    if (bar) bar.style.display = "none";
+
+    root.innerHTML = `
+      <div class="print-toolbar no-print">
+        <a href="index.html" class="breadcrumb-link">&larr; Ana sayfaya dön</a>
+        <span class="print-toolbar-info">${drugs.length} ilacın tam bilgi sayfası</span>
+        <button type="button" id="printAllBtn" class="btn btn-primary">Yazdır / PDF Olarak Kaydet</button>
+      </div>
+      ${drugs.map((d) => `<div class="print-drug">${buildDrugDetailHtml(db, d)}</div>`).join("")}
+    `;
+    document.getElementById("printAllBtn").addEventListener("click", () => window.print());
+  }
+
   async function init() {
     try {
       const { data } = await loadDatabase();
+      const printParam = new URLSearchParams(window.location.search).get("print");
+      if (printParam) {
+        renderPrintMode(data, printParam.split(",").map(decodeURIComponent).filter(Boolean));
+        return;
+      }
       const requestedId = getDrugIdFromUrl();
       const drug =
         (requestedId && data.ilaclar.find((d) => d.id === requestedId)) ||
