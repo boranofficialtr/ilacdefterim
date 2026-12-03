@@ -521,14 +521,98 @@ window.__PSIKI_ILAC_FALLBACK__ = {
           "durum": "Aktif Kayıt"
         },
         {
+          "ticariAd": "Cedrina XR",
+          "ruhsatSahibi": "Sanovel İlaç",
+          "kayitId": null,
+          "durum": "Eşdeğer referans (henüz ayrı kayıt açılmadı)"
+        },
+        {
           "ticariAd": "Ketilept",
-          "ruhsatSahibi": "ilgili jenerik",
+          "ruhsatSahibi": "Farma-Tek İlaç",
           "kayitId": null,
           "durum": "Eşdeğer referans (henüz ayrı kayıt açılmadı)"
         },
         {
           "ticariAd": "Gyrex",
-          "ruhsatSahibi": "Santa Farma",
+          "ruhsatSahibi": "Santa Farma İlaç",
+          "kayitId": null,
+          "durum": "Eşdeğer referans (henüz ayrı kayıt açılmadı)"
+        },
+        {
+          "ticariAd": "Ankep",
+          "ruhsatSahibi": "Angelini İlaç",
+          "kayitId": null,
+          "durum": "Eşdeğer referans (henüz ayrı kayıt açılmadı)"
+        },
+        {
+          "ticariAd": "Ketap",
+          "ruhsatSahibi": "Helba İlaç",
+          "kayitId": null,
+          "durum": "Eşdeğer referans (henüz ayrı kayıt açılmadı)"
+        },
+        {
+          "ticariAd": "Ketya",
+          "ruhsatSahibi": "Abdi İbrahim İlaç",
+          "kayitId": null,
+          "durum": "Eşdeğer referans (henüz ayrı kayıt açılmadı)"
+        },
+        {
+          "ticariAd": "Ketya XR",
+          "ruhsatSahibi": "Abdi İbrahim İlaç",
+          "kayitId": null,
+          "durum": "Eşdeğer referans (henüz ayrı kayıt açılmadı)"
+        },
+        {
+          "ticariAd": "Quelept",
+          "ruhsatSahibi": "İlko İlaç",
+          "kayitId": null,
+          "durum": "Eşdeğer referans (henüz ayrı kayıt açılmadı)"
+        },
+        {
+          "ticariAd": "Quelept XR",
+          "ruhsatSahibi": "İlko İlaç",
+          "kayitId": null,
+          "durum": "Eşdeğer referans (henüz ayrı kayıt açılmadı)"
+        },
+        {
+          "ticariAd": "Quet",
+          "ruhsatSahibi": "Deva Holding",
+          "kayitId": null,
+          "durum": "Eşdeğer referans (henüz ayrı kayıt açılmadı)"
+        },
+        {
+          "ticariAd": "Quet XR",
+          "ruhsatSahibi": "Deva Holding",
+          "kayitId": null,
+          "durum": "Eşdeğer referans (henüz ayrı kayıt açılmadı)"
+        },
+        {
+          "ticariAd": "Sequa",
+          "ruhsatSahibi": "Neutec İlaç",
+          "kayitId": null,
+          "durum": "Eşdeğer referans (henüz ayrı kayıt açılmadı)"
+        },
+        {
+          "ticariAd": "Serex",
+          "ruhsatSahibi": "Gensenta İlaç",
+          "kayitId": null,
+          "durum": "Eşdeğer referans (henüz ayrı kayıt açılmadı)"
+        },
+        {
+          "ticariAd": "Keday XR",
+          "ruhsatSahibi": "Nobel İlaç",
+          "kayitId": null,
+          "durum": "Eşdeğer referans (henüz ayrı kayıt açılmadı)"
+        },
+        {
+          "ticariAd": "Quetamin",
+          "ruhsatSahibi": "Humanis Sağlık",
+          "kayitId": null,
+          "durum": "Eşdeğer referans (henüz ayrı kayıt açılmadı)"
+        },
+        {
+          "ticariAd": "Seroquel XR",
+          "ruhsatSahibi": "AstraZeneca İlaç",
           "kayitId": null,
           "durum": "Eşdeğer referans (henüz ayrı kayıt açılmadı)"
         }
@@ -7023,13 +7107,78 @@ window.__PSIKI_ILAC_FALLBACK__ = {
           "kayitId": "cedrina-ketiapin"
         },
         {
+          "ad": "Cedrina XR",
+          "firma": "Sanovel İlaç",
+          "kayitId": null
+        },
+        {
           "ad": "Ketilept",
-          "firma": "ilgili jenerik",
+          "firma": "Farma-Tek İlaç",
           "kayitId": null
         },
         {
           "ad": "Gyrex",
-          "firma": "Santa Farma",
+          "firma": "Santa Farma İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Ankep",
+          "firma": "Angelini İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Ketap",
+          "firma": "Helba İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Ketya",
+          "firma": "Abdi İbrahim İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Ketya XR",
+          "firma": "Abdi İbrahim İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Quelept",
+          "firma": "İlko İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Quelept XR",
+          "firma": "İlko İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Quet",
+          "firma": "Deva Holding",
+          "kayitId": null
+        },
+        {
+          "ad": "Quet XR",
+          "firma": "Deva Holding",
+          "kayitId": null
+        },
+        {
+          "ad": "Sequa",
+          "firma": "Neutec İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Serex",
+          "firma": "Gensenta İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Keday XR",
+          "firma": "Nobel İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Quetamin",
+          "firma": "Humanis Sağlık",
           "kayitId": null
         }
       ],
@@ -7255,12 +7404,82 @@ window.__PSIKI_ILAC_FALLBACK__ = {
       "digerTicariIsimler": [
         {
           "ad": "Seroquel",
-          "firma": "AstraZeneca",
+          "firma": "AstraZeneca İlaç",
           "kayitId": "seroquel-ketiapin"
         },
         {
+          "ad": "Seroquel XR",
+          "firma": "AstraZeneca İlaç",
+          "kayitId": null
+        },
+        {
           "ad": "Ketilept",
-          "firma": "ilgili jenerik",
+          "firma": "Farma-Tek İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Gyrex",
+          "firma": "Santa Farma İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Ankep",
+          "firma": "Angelini İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Ketap",
+          "firma": "Helba İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Ketya",
+          "firma": "Abdi İbrahim İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Ketya XR",
+          "firma": "Abdi İbrahim İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Quelept",
+          "firma": "İlko İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Quelept XR",
+          "firma": "İlko İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Quet",
+          "firma": "Deva Holding",
+          "kayitId": null
+        },
+        {
+          "ad": "Quet XR",
+          "firma": "Deva Holding",
+          "kayitId": null
+        },
+        {
+          "ad": "Sequa",
+          "firma": "Neutec İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Serex",
+          "firma": "Gensenta İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Keday XR",
+          "firma": "Nobel İlaç",
+          "kayitId": null
+        },
+        {
+          "ad": "Quetamin",
+          "firma": "Humanis Sağlık",
           "kayitId": null
         }
       ],
