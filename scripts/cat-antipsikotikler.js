@@ -2,6 +2,34 @@
 
 const { createSubstanceProfile, buildBrandRecord } = require("./data-helpers");
 
+// Türkiye'de ketiapin içeren ticari isimler (TİTCK kayıtlı ürünlerin ilaç veri siteleriyle çapraz kontrolü).
+// XR = uzatılmış salımlı form; yalnızca birden fazla kaynakta XR formu görülenlere XR eklenmiştir.
+const KETIAPIN_MARKALARI = [
+  { ad: "Seroquel", firma: "AstraZeneca İlaç", kayitId: "seroquel-ketiapin" },
+  { ad: "Seroquel XR", firma: "AstraZeneca İlaç", kayitId: null },
+  { ad: "Cedrina", firma: "Sanovel İlaç", kayitId: "cedrina-ketiapin" },
+  { ad: "Cedrina XR", firma: "Sanovel İlaç", kayitId: null },
+  { ad: "Ketilept", firma: "Farma-Tek İlaç", kayitId: null },
+  { ad: "Gyrex", firma: "Santa Farma İlaç", kayitId: null },
+  { ad: "Ankep", firma: "Angelini İlaç", kayitId: null },
+  { ad: "Ketap", firma: "Helba İlaç", kayitId: null },
+  { ad: "Ketya", firma: "Abdi İbrahim İlaç", kayitId: null },
+  { ad: "Ketya XR", firma: "Abdi İbrahim İlaç", kayitId: null },
+  { ad: "Quelept", firma: "İlko İlaç", kayitId: null },
+  { ad: "Quelept XR", firma: "İlko İlaç", kayitId: null },
+  { ad: "Quet", firma: "Deva Holding", kayitId: null },
+  { ad: "Quet XR", firma: "Deva Holding", kayitId: null },
+  { ad: "Sequa", firma: "Neutec İlaç", kayitId: null },
+  { ad: "Serex", firma: "Gensenta İlaç", kayitId: null },
+  { ad: "Keday XR", firma: "Nobel İlaç", kayitId: null },
+  { ad: "Quetamin", firma: "Humanis Sağlık", kayitId: null }
+];
+
+function ketiapinMuadilleri(haricAdlar) {
+  return KETIAPIN_MARKALARI.filter((m) => !haricAdlar.includes(m.ad)).map((m) => ({ ...m }));
+}
+
+
 const SUBSTANCES = [
   {
     profile: createSubstanceProfile({
@@ -280,11 +308,7 @@ const SUBSTANCES = [
           { etiket: "25 / 100 / 200 / 300 mg Film Tablet", bilesim: "Belirtilen güce eşdeğer ketiapin fumarat", ambalaj: "Blister ambalaj" },
           { etiket: "Seroquel XR (50–400 mg)", bilesim: "Uzatılmış salımlı ketiapin fumarat", ambalaj: "Blister ambalaj" }
         ],
-        digerTicariIsimler: [
-          { ad: "Cedrina", firma: "Sanovel İlaç", kayitId: "cedrina-ketiapin" },
-          { ad: "Ketilept", firma: "ilgili jenerik", kayitId: null },
-          { ad: "Gyrex", firma: "Santa Farma", kayitId: null }
-        ]
+        digerTicariIsimler: ketiapinMuadilleri(["Seroquel", "Seroquel XR"])
       },
       {
         id: "cedrina-ketiapin",
@@ -293,10 +317,7 @@ const SUBSTANCES = [
         farmasotikFormOzet: "Film kaplı tablet (25, 50, 100, 200, 300, 400 mg)",
         farmasotikFormDetay: "Geniş doz seçeneklerine sahip eşdeğer ketiapin film kaplı tablet formları.",
         mevcutBirimDozlar: [{ etiket: "25 / 50 / 100 / 200 / 300 / 400 mg Film Tablet", bilesim: "Belirtilen güce eşdeğer ketiapin fumarat", ambalaj: "Blister ambalaj" }],
-        digerTicariIsimler: [
-          { ad: "Seroquel", firma: "AstraZeneca", kayitId: "seroquel-ketiapin" },
-          { ad: "Ketilept", firma: "ilgili jenerik", kayitId: null }
-        ]
+        digerTicariIsimler: ketiapinMuadilleri(["Cedrina", "Cedrina XR"])
       }
     ]
   },
